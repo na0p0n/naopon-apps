@@ -1,0 +1,40 @@
+---
+const name = "なおぽん";
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>ごはんルーレット</title>
+  </head>
+  <body>
+    <h1>こんにちは、{name}さん</h1>
+    <ul id="food-list">
+    </ul>
+    <button id="roulette-button">ごはんを決める</button>
+    <p id="roulette-result"></p>
+
+    <style>
+      h1 { color: tomato; }
+    </style>
+
+    <script>
+      const foods = ["カレー", "ラーメン", "寿司"];
+      const foodList = document.querySelector("#food-list");
+      const btn = document.querySelector("#roulette-button");
+      const resultText = document.querySelector("#roulette-result");
+
+      foods.forEach((food) => {
+        const li = document.createElement("li");
+        li.textContent = food;
+        foodList.appendChild(li);
+      });
+
+      btn.addEventListener("click", () => {
+        const selectedFood = foods[Math.floor(Math.random() * foods.length)];
+        resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
+      });
+    </script>
+  </body>
+</html>
