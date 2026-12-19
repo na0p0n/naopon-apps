@@ -1,40 +1,31 @@
 ---
 import { getCollection } from "astro:content";
-import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
 
 const apps = await getCollection("apps");
 ---
 
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>なおぽんのアプリ開発部屋</title>
-  </head>
-  <body>
-    <main class="mx-auto max-w-xl p-6">
-      <h1 class="mb-6 text-3xl font-bold">なおぽんのアプリ開発部屋</h1>
-      <ul class="flex flex-col gap-4">
-        {apps
-          .filter((app) => app.data.status === "open")
-          .map((app) => (
-            <li>
-              <div class="aura">
-                <div class="card bg-base-100 card-xl shadow-sm">
-                  <div class="card-body">
-                    <h2 class="card-title">{app.data.title}</h2>
-                    <p>{app.data.description}</p>
-                    <div class="justify-end card-actions">
-                      <a href={app.data.path} class="btn btn-primary">
-                        アプリを開く
-                      </a>
-                    </div>
-                  </div>
+<Layout title="なおぽんのアプリ開発部屋">
+  <h1 class="mb-6 text-3xl font-bold">なおぽんのアプリ開発部屋</h1>
+  <ul class="flex flex-col gap-4">
+    {apps
+      .filter((app) => app.data.status === "open")
+      .map((app) => (
+        <li>
+          <div class="aura">
+            <div class="card bg-base-100 card-xl shadow-sm">
+              <div class="card-body">
+                <h2 class="card-title">{app.data.title}</h2>
+                <p>{app.data.description}</p>
+                <div class="justify-end card-actions">
+                  <a href={app.data.path} class="btn btn-primary">
+                    アプリを開く
+                  </a>
                 </div>
               </div>
-            </li>
-          ))}
-      </ul>
-    </main>
-  </body>
-</html>
+            </div>
+          </div>
+        </li>
+      ))}
+  </ul>
+</Layout>
