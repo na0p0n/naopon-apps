@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 
 const apps = await getCollection("apps");
+console.log(apps);
 ---
 
 <html lang="ja">
@@ -14,7 +15,7 @@ const apps = await getCollection("apps");
     <ul>
         { 
             apps
-                .filter((app) => (app.data.status === "open"))
+                .filter((app) => app.data.status === "open")
                 .map((app) => <li><a href={app.data.path}>{app.data.title}</a></li>)
         }
     </ul>
