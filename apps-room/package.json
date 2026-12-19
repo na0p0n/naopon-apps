@@ -15,7 +15,9 @@
     "format:check": "npx prettier --check src"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
