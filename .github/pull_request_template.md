@@ -4,7 +4,7 @@
 
 ## 対象アプリ
 
-<!-- 例：gohan-roullette -->
+<!-- 例：gohan-roulette -->
 
 ## 変更内容
 

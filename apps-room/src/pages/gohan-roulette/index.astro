@@ -16,8 +16,8 @@ const foods = ["カレー", "ラーメン", "寿司"];
         <li>{food}</li>
       ))}
     </ul>
-    <button id="roullette-button">ごはんを決める</button>
-    <p id="roullette-result" aria-live="polite"></p>
+    <button id="roulette-button">ごはんを決める</button>
+    <p id="roulette-result" aria-live="polite"></p>
 
     <style>
       h1 {
@@ -30,8 +30,8 @@ const foods = ["カレー", "ラーメン", "寿司"];
         document.querySelector("#food-list").dataset.foods,
       );
       const beforeSelected = { value: "" };
-      const btn = document.querySelector("#roullette-button");
-      const resultText = document.querySelector("#roullette-result");
+      const btn = document.querySelector("#roulette-button");
+      const resultText = document.querySelector("#roulette-result");
 
       btn.addEventListener("click", () => {
         // foodsから前回選択したものを除外
