@@ -14,7 +14,7 @@ const apps = await getCollection("apps");
   <body>
     <main class="mx-auto max-w-xl p-6">
       <h1 class="mb-6 text-3xl font-bold">なおぽんのアプリ開発部屋</h1>
-      <ul>
+      <ul class="flex flex-col gap-4">
         {apps
           .filter((app) => app.data.status === "open")
           .map((app) => (
