@@ -13,11 +13,13 @@ console.log(apps);
   </head>
   <body>
     <ul>
-        { 
-            apps
-                .filter((app) => app.data.status === "open")
-                .map((app) => <li><a href={app.data.path}>{app.data.title}</a></li>)
-        }
+      {apps
+        .filter((app) => app.data.status === "open")
+        .map((app) => (
+          <li>
+            <a href={app.data.path}>{app.data.title}</a>
+          </li>
+        ))}
     </ul>
   </body>
 </html>
