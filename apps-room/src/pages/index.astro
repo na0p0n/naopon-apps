@@ -12,9 +12,11 @@ const apps = await getCollection("apps");
   </head>
   <body>
     <ul>
-        { apps.map((app) => (
-            <li><a href={app.data.path}>{app.data.title}</a></li>
-        ))}
+        { 
+            apps
+                .filter((app) => (app.data.status === "open"))
+                .map((app) => <li><a href={app.data.path}>{app.data.title}</a></li>)
+        }
     </ul>
   </body>
 </html>
