@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import "../styles/global.css";
 
 const apps = await getCollection("apps");
 ---
@@ -11,14 +12,29 @@ const apps = await getCollection("apps");
     <title>なおぽんのアプリ開発部屋</title>
   </head>
   <body>
-    <ul>
-      {apps
-        .filter((app) => app.data.status === "open")
-        .map((app) => (
-          <li>
-            <a href={app.data.path}>{app.data.title}</a>
-          </li>
-        ))}
-    </ul>
+    <main class="mx-auto max-w-xl p-6">
+      <h1 class="mb-6 text-3xl font-bold">なおぽんのアプリ開発部屋</h1>
+      <ul class="flex flex-col gap-4">
+        {apps
+          .filter((app) => app.data.status === "open")
+          .map((app) => (
+            <li>
+              <div class="aura">
+                <div class="card bg-base-100 card-xl shadow-sm">
+                  <div class="card-body">
+                    <h2 class="card-title">{app.data.title}</h2>
+                    <p>{app.data.description}</p>
+                    <div class="justify-end card-actions">
+                      <a href={app.data.path} class="btn btn-primary">
+                        アプリを開く
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+      </ul>
+    </main>
   </body>
 </html>

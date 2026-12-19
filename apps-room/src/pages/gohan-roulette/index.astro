@@ -1,4 +1,6 @@
 ---
+import "../../styles/global.css";
+
 const name = "なおぽん";
 const foods = ["カレー", "ラーメン", "寿司"];
 ---
@@ -10,20 +12,31 @@ const foods = ["カレー", "ラーメン", "寿司"];
     <title>ごはんルーレット</title>
   </head>
   <body>
-    <h1>こんにちは、{name}さん</h1>
-    <ul id="food-list" data-foods={JSON.stringify(foods)}>
-      {foods.map((food) => (
-        <li>{food}</li>
-      ))}
-    </ul>
-    <button id="roulette-button">ごはんを決める</button>
-    <p id="roulette-result" aria-live="polite"></p>
-
-    <style>
-      h1 {
-        color: tomato;
-      }
-    </style>
+    <main class="mx-auto max-w-xl p-6">
+      <a href="/" class="link text-sm">
+        ← アプリ一覧へ
+      </a>
+      <div class="card mt-4 bg-base-200 shadow-sm">
+        <div class="card-body">
+          <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
+          <ul id="food-list" data-foods={JSON.stringify(foods)} class="list">
+            {foods.map((food) => (
+              <li class="list-row">{food}</li>
+            ))}
+          </ul>
+          <div class="card-actions justify-end">
+            <button id="roulette-button" class="btn btn-primary">
+              ごはんを決める
+            </button>
+          </div>
+          <p
+            id="roulette-result"
+            aria-live="polite"
+            class="min-h-8 text-xl font-bold"
+          ></p>
+        </div>
+      </div>
+    </main>
 
     <script>
       const foods = JSON.parse(
