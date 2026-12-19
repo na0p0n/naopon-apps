@@ -11,11 +11,11 @@ const foods = ["カレー", "ラーメン", "寿司"];
   </head>
   <body>
     <h1>こんにちは、{name}さん</h1>
-    <ul id="food-list" data-foods={JSON.stringify(foods)} aria-live="polite">
+    <ul id="food-list" data-foods={JSON.stringify(foods)}>
       { foods.map((food) => <li>{food}</li>)}
     </ul>
     <button id="roulette-button">ごはんを決める</button>
-    <p id="roulette-result"></p>
+    <p id="roulette-result" aria-live="polite"></p>
 
     <style>
       h1 { color: tomato; }
