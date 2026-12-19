@@ -22,7 +22,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
     </style>
 
     <script>
-      const foodList = JSON.parse(
+      const foods = JSON.parse(
         document.querySelector("#food-list").dataset.foods
       );
       const beforeSelected = { selectedFood: ""}
@@ -30,9 +30,9 @@ const foods = ["カレー", "ラーメン", "寿司"];
       const resultText = document.querySelector("#roulette-result");
 
       btn.addEventListener("click", () => {
-        const selectedFood = foodList.filter((food) => {
+        const selectedFood = foods.filter((food) => {
           return food !== beforeSelected.selectedFood
-        })[Math.floor(Math.random() * (foodList.length - 1))];
+        })[Math.floor(Math.random() * (foods.length - 1))];
 
         resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
         beforeSelected.selectedFood = selectedFood;
