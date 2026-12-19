@@ -6,13 +6,13 @@ const name = "なおぽん";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>練習</title>
+    <title>ごはんルーレット</title>
   </head>
   <body>
     <h1>こんにちは、{name}さん</h1>
     <ul id="food-list">
     </ul>
-    <button id="hello-btn">押してね</button>
+    <button id="roulette-button">ごはんを決める</button>
     <p id="roulette-result"></p>
 
     <style>
@@ -22,7 +22,7 @@ const name = "なおぽん";
     <script>
       const foods = ["カレー", "ラーメン", "寿司"];
       const foodList = document.querySelector("#food-list");
-      const btn = document.querySelector("#hello-btn");
+      const btn = document.querySelector("#roulette-button");
       const resultText = document.querySelector("#roulette-result");
 
       foods.forEach((food) => {
@@ -30,11 +30,10 @@ const name = "なおぽん";
         li.textContent = food;
         foodList.appendChild(li);
       });
-      
+
       btn.addEventListener("click", () => {
-        console.log("ボタンが押されました");
         const selectedFood = foods[Math.floor(Math.random() * foods.length)];
-        resultText.textContent = '選ばれたのは ' + selectedFood + ' でした。';
+        resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
       });
     </script>
   </body>
