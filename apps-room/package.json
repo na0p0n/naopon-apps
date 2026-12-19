@@ -12,7 +12,7 @@
     "astro": "astro",
     "lint": "npx eslint .",
     "format": "npx prettier --write src",
-    "formatCheck": "npx prettier --check src"
+    "format:check": "npx prettier --check src"
   },
   "dependencies": {
     "astro": "^7.5.2"
