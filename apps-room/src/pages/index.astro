@@ -1,3 +1,9 @@
+---
+import { getCollection } from "astro:content";
+
+const apps = await getCollection("apps");
+---
+
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
@@ -6,9 +12,13 @@
   </head>
   <body>
     <ul>
-      <li>
-        <a href="/gohan-roullette/">ごはんルーレット</a>
-      </li>
+      {apps
+        .filter((app) => app.data.status === "open")
+        .map((app) => (
+          <li>
+            <a href={app.data.path}>{app.data.title}</a>
+          </li>
+        ))}
     </ul>
   </body>
 </html>
