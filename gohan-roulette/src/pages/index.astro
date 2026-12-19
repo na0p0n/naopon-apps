@@ -30,6 +30,7 @@ const name = "なおぽん";
         li.textContent = food;
         foodList.appendChild(li);
       });
+      
       btn.addEventListener("click", () => {
         console.log("ボタンが押されました");
         const selectedFood = foods[Math.floor(Math.random() * foods.length)];
