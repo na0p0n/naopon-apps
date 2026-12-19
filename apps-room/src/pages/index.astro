@@ -20,13 +20,13 @@ const apps = await getCollection("apps");
           .map((app) => (
             <li>
               <div class="aura">
-                <div class="card w-96 bg-base-100 card-xl shadow-sm card-boarder">
+                <div class="card bg-base-100 card-xl shadow-sm">
                   <div class="card-body">
                     <h2 class="card-title">{app.data.title}</h2>
                     <p>{app.data.description}</p>
                     <div class="justify-end card-actions">
-                      <a href={app.data.path}>
-                        <button class="btn btn-primary">アプリを開く</button>
+                      <a href={app.data.path} class="btn btn-primary">
+                        アプリを開く
                       </a>
                     </div>
                   </div>
