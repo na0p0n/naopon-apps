@@ -1,5 +1,6 @@
 ---
 const name = "なおぽん";
+const foods = ["カレー", "ラーメン", "寿司"];
 ---
 
 <html lang="ja">
@@ -10,30 +11,33 @@ const name = "なおぽん";
   </head>
   <body>
     <h1>こんにちは、{name}さん</h1>
-    <ul id="food-list">
+    <ul id="food-list" data-foods={JSON.stringify(foods)}>
+      { foods.map((food) => <li>{food}</li>)}
     </ul>
     <button id="roulette-button">ごはんを決める</button>
-    <p id="roulette-result"></p>
+    <p id="roulette-result" aria-live="polite"></p>
 
     <style>
       h1 { color: tomato; }
     </style>
 
     <script>
-      const foods = ["カレー", "ラーメン", "寿司"];
-      const foodList = document.querySelector("#food-list");
+      const foods = JSON.parse(
+        document.querySelector("#food-list").dataset.foods
+      );
+      const beforeSelected = { value: "" }
       const btn = document.querySelector("#roulette-button");
       const resultText = document.querySelector("#roulette-result");
 
-      foods.forEach((food) => {
-        const li = document.createElement("li");
-        li.textContent = food;
-        foodList.appendChild(li);
-      });
-
       btn.addEventListener("click", () => {
-        const selectedFood = foods[Math.floor(Math.random() * foods.length)];
+        // foodsから前回選択したものを除外
+        const foodCandidates = foods.filter((food) => {
+          return food !== beforeSelected.value
+        });
+        const selectedFood = foodCandidates[Math.floor(Math.random() * foodCandidates.length)];
+
         resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
+        beforeSelected.value = selectedFood;
       });
     </script>
   </body>
