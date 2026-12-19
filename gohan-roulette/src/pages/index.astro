@@ -22,6 +22,7 @@ const name = "なおぽん";
     <script>
       const foods = ["カレー", "ラーメン", "寿司"];
       const foodList = document.querySelector("#food-list");
+      const beforeSelected = { selectedFood: ""}
       const btn = document.querySelector("#roulette-button");
       const resultText = document.querySelector("#roulette-result");
 
@@ -32,8 +33,12 @@ const name = "なおぽん";
       });
 
       btn.addEventListener("click", () => {
-        const selectedFood = foods[Math.floor(Math.random() * foods.length)];
+        const selectedFood = foods.filter((food) => {
+          return food !== beforeSelected.selectedFood
+        })[Math.floor(Math.random() * (foods.length - 1))];
+        
         resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
+        beforeSelected.selectedFood = selectedFood;
       });
     </script>
   </body>
