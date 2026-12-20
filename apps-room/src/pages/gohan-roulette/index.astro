@@ -13,11 +13,19 @@ const foods = ["カレー", "ラーメン", "寿司"];
     <div class="card-body">
       <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
       <ul id="food-list" data-foods={JSON.stringify(foods)} class="list">
-        {foods.map((food) => (
-          <li class="list-row">{food}</li>
+        {foods.map((food, index) => (
+          <li class="flex gap-2 my-1">
+            <input type="text" class="input flex-1" value={food} />
+            <button class="btn btn-secondary delete-button" data-delete-food={food} data-index={index}>
+              -
+            </button>
+          </li>
         ))}
       </ul>
       <div class="card-actions justify-end">
+        <button id="add-choice" class="btn btn-primary">
+          +
+        </button>
         <button id="roulette-button" class="btn btn-primary">
           ごはんを決める
         </button>
@@ -31,23 +39,65 @@ const foods = ["カレー", "ラーメン", "寿司"];
   </div>
 
   <script>
-    const foods = JSON.parse(
-      document.querySelector("#food-list").dataset.foods,
-    );
-    const beforeSelected = { value: "" };
-    const btn = document.querySelector("#roulette-button");
+    const state = { 
+      foods: JSON.parse(document.querySelector("#food-list").dataset.foods),
+      previousFood: ""
+    };
+    const foodList = document.querySelector("#food-list");
+    const addChoiceBtn = document.querySelector("#add-choice");
+    const rouletteBtn = document.querySelector("#roulette-button");
     const resultText = document.querySelector("#roulette-result");
 
-    btn.addEventListener("click", () => {
+    function render() {
+      /* TODO: 処理を追加（ulの中身を空にする→state.foodsの中身を入れる）*/
+      foodList.replaceChildren();
+
+      state.foods.forEach((food, index) => {
+        const li = document.createElement("li");
+        li.className = "flex gap-2 my-1";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "input flex-1";
+        input.value = food;
+
+        input.addEventListener("input", () => {
+          state.foods[index] = input.value;
+        });
+
+        const button = document.createElement("button");
+        button.className = "btn btn-secondary delete-button";
+        button.dataset.index = index;
+        button.textContent = "-";
+
+        li.append(input, button);
+        foodList?.appendChild(li);
+      });
+    };
+
+    addChoiceBtn.addEventListener("click", () => {
+      state.foods.push("");
+      render();
+    });
+
+    foodList.addEventListener("click", (event) => {
+      const button = event.target.closest(".delete-button");
+      if (button === null) return;
+
+      state.foods = state.foods.filter((_, index) => index !== Number(button.dataset.index));
+      render();
+    })
+
+    rouletteBtn.addEventListener("click", () => {
       // foodsから前回選択したものを除外
-      const foodCandidates = foods.filter((food) => {
-        return food !== beforeSelected.value;
+      const foodCandidates = state.foods.filter((food) => {
+        return food !== state.previousFood;
       });
       const selectedFood =
         foodCandidates[Math.floor(Math.random() * foodCandidates.length)];
 
       resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
-      beforeSelected.value = selectedFood;
+      state.previousFood = selectedFood;
     });
   </script>
 </Layout>
