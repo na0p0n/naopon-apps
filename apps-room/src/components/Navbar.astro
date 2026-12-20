@@ -48,9 +48,7 @@
   const osThemeSetting = window.matchMedia("(prefers-color-scheme: dark)");
   function applyTheme(darkModeToggle) {
     const savedTheme = localStorage.getItem("theme");
-    const osTheme = osThemeSetting.matches
-      ? "dark"
-      : "light";
+    const osTheme = osThemeSetting.matches ? "dark" : "light";
     const theme = savedTheme ?? osTheme;
 
     darkModeToggle.checked = theme === "dark";
@@ -62,7 +60,7 @@
     darkModeToggle.addEventListener("input", () => {
       localStorage.setItem("theme", darkModeToggle.checked ? "dark" : "light");
     });
-    
+
     applyTheme(darkModeToggle);
     osThemeSetting.addEventListener("change", () => {
       applyTheme(darkModeToggle);
