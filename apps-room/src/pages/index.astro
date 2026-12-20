@@ -5,8 +5,7 @@ import Layout from "../layouts/Layout.astro";
 const apps = await getCollection("apps");
 ---
 
-<Layout title="なおぽんのアプリ開発部屋">
-  <h1 class="mb-6 text-3xl font-bold">なおぽんのアプリ開発部屋</h1>
+<Layout title="ホーム">
   <ul class="flex flex-col gap-4">
     {apps
       .filter((app) => app.data.status === "open")
