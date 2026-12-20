@@ -10,10 +10,10 @@ const foods = ["カレー", "ラーメン", "寿司"];
     <div class="card-body">
       <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
       <div id="error-toast" role="alert" class="alert alert-error" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24" style="color: white;">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span id="error-text"></span>
+        <span id="error-text" style="color: white;"></span>
       </div>
       <ul id="food-list" data-foods={JSON.stringify(foods)} class="list">
         {foods.map((food, index) => (
@@ -104,7 +104,6 @@ const foods = ["カレー", "ラーメン", "寿司"];
       const error = validate(state.foods);
 
       if (error !== null) {
-        console.log(error);
         errorText!.textContent = error;
         errorToast!.removeAttribute("hidden");
         return;
