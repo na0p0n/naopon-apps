@@ -9,6 +9,12 @@ const foods = ["カレー", "ラーメン", "寿司"];
   <div class="card mt-4 bg-base-200 shadow-sm">
     <div class="card-body">
       <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
+      <div id="error-toast" role="alert" class="alert alert-error" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="error-text"></span>
+      </div>
       <ul id="food-list" data-foods={JSON.stringify(foods)} class="list">
         {foods.map((food, index) => (
           <li class="flex gap-2 my-1">
@@ -36,18 +42,24 @@ const foods = ["カレー", "ラーメン", "寿司"];
   </div>
 
   <script>
-    const state = { 
-      foods: JSON.parse(document.querySelector("#food-list").dataset.foods),
+    const state = {
+      foods: JSON.parse((document.querySelector("#food-list") as HTMLElement).dataset.foods!),
       previousFood: ""
     };
     const foodList = document.querySelector("#food-list");
     const addChoiceBtn = document.querySelector("#add-choice");
     const rouletteBtn = document.querySelector("#roulette-button");
     const resultText = document.querySelector("#roulette-result");
+    const errorToast = document.querySelector("#error-toast");
+    const errorText = document.querySelector("#error-text");
 
+    function validate(foods: string[]): string | null {
+      if (foods.length < 2) return "項目は2つ以上入力してください。";
+      if (foods.includes("")) return "未入力の選択肢があります。";
+      return null;
+    }
     function render() {
-      /* TODO: 処理を追加（ulの中身を空にする→state.foodsの中身を入れる）*/
-      foodList.replaceChildren();
+      foodList!.replaceChildren();
 
       state.foods.forEach((food, index) => {
         const li = document.createElement("li");
@@ -71,21 +83,33 @@ const foods = ["カレー", "ラーメン", "寿司"];
         foodList?.appendChild(li);
       });
     };
+    render();
 
-    addChoiceBtn.addEventListener("click", () => {
+    addChoiceBtn!.addEventListener("click", () => {
       state.foods.push("");
       render();
     });
 
-    foodList.addEventListener("click", (event) => {
+    foodList!.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
       const button = event.target.closest(".delete-button");
-      if (button === null) return;
+      if (!(button instanceof HTMLButtonElement)) return;
 
-      state.foods = state.foods.filter((_, index) => index !== Number(button.dataset.index));
+      state.foods = state.foods.filter((_: string, index: number) => index !== Number(button.dataset.index));
       render();
     })
 
-    rouletteBtn.addEventListener("click", () => {
+    rouletteBtn!.addEventListener("click", () => {
+      errorToast?.setAttribute("hidden", "");
+      const error = validate(state.foods);
+
+      if (error !== null) {
+        console.log(error);
+        errorText!.textContent = error;
+        errorToast!.removeAttribute("hidden");
+        return;
+      }
+
       // foodsから前回選択したものを除外
       const foodCandidates = state.foods.filter((food) => {
         return food !== state.previousFood;
@@ -93,7 +117,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
       const selectedFood =
         foodCandidates[Math.floor(Math.random() * foodCandidates.length)];
 
-      resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
+      resultText!.textContent = `選ばれたのは ${selectedFood} でした。`;
       state.previousFood = selectedFood;
     });
   </script>
