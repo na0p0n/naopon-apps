@@ -49,15 +49,18 @@
     const darkModeToggle = document.querySelector("#dark-mode");
     if (!darkModeToggle) return;
 
+    const savedTheme = localStorage.getItem("theme");
+
+    const osTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+
     darkModeToggle.addEventListener("input", () => {
       localStorage.setItem("theme", darkModeToggle.checked ? "dark" : "light");
     });
 
-    // themeの値がないならOSの値を使用する
-    if (localStorage.getItem("theme") === null)
-      darkModeToggle.checked = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
+    const theme = savedTheme ?? osTheme;
+    darkModeToggle.checked = theme === "dark";
   }
 
   initThemeToggle();
