@@ -43,10 +43,10 @@
   </div>
 </div>
 
-<script>
+<script is:inline>
   function initThemeToggle() {
     const darkModeToggle =
-      document.querySelector<HTMLInputElement>("#dark-mode");
+      document.querySelector("#dark-mode");
     if (!darkModeToggle) return;
 
     darkModeToggle.addEventListener("input", () => {
