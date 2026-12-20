@@ -45,22 +45,28 @@
 </div>
 
 <script is:inline>
+  const osThemeSetting = window.matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(darkModeToggle) {
+    const savedTheme = localStorage.getItem("theme");
+    const osTheme = osThemeSetting.matches
+      ? "dark"
+      : "light";
+    const theme = savedTheme ?? osTheme;
+
+    darkModeToggle.checked = theme === "dark";
+  }
   function initThemeToggle() {
     const darkModeToggle = document.querySelector("#dark-mode");
     if (!darkModeToggle) return;
 
-    const savedTheme = localStorage.getItem("theme");
-
-    const osTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-
     darkModeToggle.addEventListener("input", () => {
       localStorage.setItem("theme", darkModeToggle.checked ? "dark" : "light");
     });
-
-    const theme = savedTheme ?? osTheme;
-    darkModeToggle.checked = theme === "dark";
+    
+    applyTheme(darkModeToggle);
+    osThemeSetting.addEventListener("change", () => {
+      applyTheme(darkModeToggle);
+    });
   }
 
   initThemeToggle();
