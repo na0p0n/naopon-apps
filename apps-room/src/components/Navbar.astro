@@ -25,6 +25,7 @@
         type="checkbox"
         value="dark"
         class="toggle theme-controller"
+        aria-label="ダークモード切り替え"
       />
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +53,11 @@
       localStorage.setItem("theme", darkModeToggle.checked ? "dark" : "light");
     });
 
-    if (localStorage.getItem("theme") === "dark") darkModeToggle.checked = true;
+    // themeの値がないならOSの値を使用する
+    if (localStorage.getItem("theme") === null)
+      darkModeToggle.checked = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
   }
 
   initThemeToggle();
