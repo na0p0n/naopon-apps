@@ -19,14 +19,14 @@ const foods = ["カレー", "ラーメン", "寿司"];
         {foods.map((food, index) => (
           <li class="flex gap-2 my-1">
             <input type="text" class="input flex-1" value={food} />
-            <button class="btn btn-secondary delete-button" data-delete-food={food} data-index={index}>
+            <button class="btn btn-secondary delete-button" data-delete-food={food} data-index={index} aria-label={`この選択肢を削除：${food}`}>
               -
             </button>
           </li>
         ))}
       </ul>
       <div class="card-actions justify-end">
-        <button id="add-choice" class="btn btn-primary">
+        <button id="add-choice" class="btn btn-primary" aria-label="選択肢を追加">
           +
         </button>
         <button id="roulette-button" class="btn btn-primary">
