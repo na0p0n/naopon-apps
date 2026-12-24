@@ -10,8 +10,19 @@ const foods = ["カレー", "ラーメン", "寿司"];
     <div class="card-body">
       <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
       <div id="error-toast" role="alert" class="alert alert-error" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24" style="color: white;">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+          style="color: white;"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span id="error-text" style="color: white;"></span>
       </div>
@@ -19,14 +30,23 @@ const foods = ["カレー", "ラーメン", "寿司"];
         {foods.map((food, index) => (
           <li class="flex gap-2 my-1">
             <input type="text" class="input flex-1" value={food} />
-            <button class="btn btn-secondary delete-button" data-delete-food={food} data-index={index} aria-label={`この選択肢を削除：${food}`}>
+            <button
+              class="btn btn-secondary delete-button"
+              data-delete-food={food}
+              data-index={index}
+              aria-label={`この選択肢を削除：${food}`}
+            >
               -
             </button>
           </li>
         ))}
       </ul>
       <div class="card-actions justify-end">
-        <button id="add-choice" class="btn btn-primary" aria-label="選択肢を追加">
+        <button
+          id="add-choice"
+          class="btn btn-primary"
+          aria-label="選択肢を追加"
+        >
           +
         </button>
         <button id="roulette-button" class="btn btn-primary">
@@ -43,8 +63,10 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
   <script>
     const state = {
-      foods: JSON.parse((document.querySelector("#food-list") as HTMLElement).dataset.foods!),
-      previousFood: ""
+      foods: JSON.parse(
+        (document.querySelector("#food-list") as HTMLElement).dataset.foods!,
+      ),
+      previousFood: "",
     };
     const foodList = document.querySelector("#food-list");
     const addChoiceBtn = document.querySelector("#add-choice");
@@ -54,8 +76,9 @@ const foods = ["カレー", "ラーメン", "寿司"];
     const errorText = document.querySelector("#error-text");
 
     function validate(foods: string[]): string | null {
-      if (foods.length < 2) return "項目は2つ以上入力してください。";
-      if (foods.includes("")) return "未入力の選択肢があります。";
+      const trimmedList = Array.from(new Set(foods.map((food) => food.trim())));
+      if (trimmedList.length < 2) return "項目は2つ以上入力してください。";
+      if (trimmedList.includes("")) return "未入力の選択肢があります。";
       return null;
     }
     function render() {
@@ -83,7 +106,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
         foodList?.appendChild(li);
         input.focus();
       });
-    };
+    }
     render();
 
     addChoiceBtn!.addEventListener("click", () => {
@@ -96,9 +119,11 @@ const foods = ["カレー", "ラーメン", "寿司"];
       const button = event.target.closest(".delete-button");
       if (!(button instanceof HTMLButtonElement)) return;
 
-      state.foods = state.foods.filter((_: string, index: number) => index !== Number(button.dataset.index));
+      state.foods = state.foods.filter(
+        (_: string, index: number) => index !== Number(button.dataset.index),
+      );
       render();
-    })
+    });
 
     rouletteBtn!.addEventListener("click", () => {
       errorToast?.setAttribute("hidden", "");
