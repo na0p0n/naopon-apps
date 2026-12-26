@@ -81,7 +81,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
       if (trimmedList.includes("")) return "未入力の選択肢があります。";
       return null;
     }
-    function render() {
+    function render(isFocus: boolean = false) {
       foodList!.replaceChildren();
 
       state.foods.forEach((food, index) => {
@@ -104,14 +104,14 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
         li.append(input, button);
         foodList?.appendChild(li);
-        input.focus();
+        if (isFocus) input.focus();
       });
     }
     render();
 
     addChoiceBtn!.addEventListener("click", () => {
       state.foods.push("");
-      render();
+      render(true);
     });
 
     foodList!.addEventListener("click", (event) => {
