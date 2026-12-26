@@ -34,7 +34,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
               class="btn btn-secondary delete-button"
               data-delete-food={food}
               data-index={index}
-              aria-label={`この選択肢を削除：${food}`}
+              aria-label={`${index + 1} 番目の選択肢を削除`}
             >
               -
             </button>
@@ -101,6 +101,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
         button.className = "btn btn-secondary delete-button";
         button.dataset.index = index;
         button.textContent = "-";
+        button.ariaLabel = `${index + 1} 番目の選択肢を削除`;
 
         li.append(input, button);
         foodList?.appendChild(li);
@@ -122,7 +123,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
       state.foods = state.foods.filter(
         (_: string, index: number) => index !== Number(button.dataset.index),
       );
-      render();
+      render(true);
     });
 
     rouletteBtn!.addEventListener("click", () => {
