@@ -9,12 +9,46 @@ const foods = ["カレー", "ラーメン", "寿司"];
   <div class="card mt-4 bg-base-200 shadow-sm">
     <div class="card-body">
       <h1 class="card-title text-2xl">こんにちは、{name}さん</h1>
+      <div id="error-toast" role="alert" class="alert alert-error" hidden>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 shrink-0 stroke-current"
+          fill="none"
+          viewBox="0 0 24 24"
+          style="color: white;"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <span id="error-text" style="color: white;"></span>
+      </div>
       <ul id="food-list" data-foods={JSON.stringify(foods)} class="list">
-        {foods.map((food) => (
-          <li class="list-row">{food}</li>
+        {foods.map((food, index) => (
+          <li class="flex gap-2 my-1">
+            <input type="text" class="input flex-1" value={food} />
+            <button
+              class="btn btn-secondary delete-button"
+              data-delete-food={food}
+              data-index={index}
+              aria-label={`${index + 1} 番目の選択肢を削除`}
+            >
+              -
+            </button>
+          </li>
         ))}
       </ul>
       <div class="card-actions justify-end">
+        <button
+          id="add-choice"
+          class="btn btn-primary"
+          aria-label="選択肢を追加"
+        >
+          +
+        </button>
         <button id="roulette-button" class="btn btn-primary">
           ごはんを決める
         </button>
@@ -28,23 +62,89 @@ const foods = ["カレー", "ラーメン", "寿司"];
   </div>
 
   <script>
-    const foods = JSON.parse(
-      document.querySelector("#food-list").dataset.foods,
-    );
-    const beforeSelected = { value: "" };
-    const btn = document.querySelector("#roulette-button");
+    const state = {
+      foods: JSON.parse(
+        (document.querySelector("#food-list") as HTMLElement).dataset.foods!,
+      ),
+      previousFood: "",
+    };
+    const foodList = document.querySelector("#food-list");
+    const addChoiceBtn = document.querySelector("#add-choice");
+    const rouletteBtn = document.querySelector("#roulette-button");
     const resultText = document.querySelector("#roulette-result");
+    const errorToast = document.querySelector("#error-toast");
+    const errorText = document.querySelector("#error-text");
 
-    btn.addEventListener("click", () => {
+    function validate(foods: string[]): string | null {
+      const trimmedList = Array.from(new Set(foods.map((food) => food.trim())));
+      if (trimmedList.length < 2) return "項目は2つ以上入力してください。";
+      if (trimmedList.includes("")) return "未入力の選択肢があります。";
+      return null;
+    }
+    function render(isFocus: boolean = false) {
+      foodList!.replaceChildren();
+
+      state.foods.forEach((food, index) => {
+        const li = document.createElement("li");
+        li.className = "flex gap-2 my-1";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "input flex-1";
+        input.value = food;
+
+        input.addEventListener("input", () => {
+          state.foods[index] = input.value;
+        });
+
+        const button = document.createElement("button");
+        button.className = "btn btn-secondary delete-button";
+        button.dataset.index = index;
+        button.textContent = "-";
+        button.ariaLabel = `${index + 1} 番目の選択肢を削除`;
+
+        li.append(input, button);
+        foodList?.appendChild(li);
+        if (isFocus) input.focus();
+      });
+    }
+    render();
+
+    addChoiceBtn!.addEventListener("click", () => {
+      state.foods.push("");
+      render(true);
+    });
+
+    foodList!.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest(".delete-button");
+      if (!(button instanceof HTMLButtonElement)) return;
+
+      state.foods = state.foods.filter(
+        (_: string, index: number) => index !== Number(button.dataset.index),
+      );
+      render(true);
+    });
+
+    rouletteBtn!.addEventListener("click", () => {
+      errorToast?.setAttribute("hidden", "");
+      const error = validate(state.foods);
+
+      if (error !== null) {
+        errorText!.textContent = error;
+        errorToast!.removeAttribute("hidden");
+        return;
+      }
+
       // foodsから前回選択したものを除外
-      const foodCandidates = foods.filter((food) => {
-        return food !== beforeSelected.value;
+      const foodCandidates = state.foods.filter((food) => {
+        return food !== state.previousFood;
       });
       const selectedFood =
         foodCandidates[Math.floor(Math.random() * foodCandidates.length)];
 
-      resultText.textContent = `選ばれたのは ${selectedFood} でした。`;
-      beforeSelected.value = selectedFood;
+      resultText!.textContent = `選ばれたのは ${selectedFood} でした。`;
+      state.previousFood = selectedFood;
     });
   </script>
 </Layout>
