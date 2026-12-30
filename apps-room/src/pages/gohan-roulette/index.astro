@@ -66,7 +66,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
       foods: Array.from<string>(
         JSON.parse(
           (document.querySelector("#food-list") as HTMLElement).dataset.foods!,
-        )
+        ),
       ),
       previousFood: "",
     };
