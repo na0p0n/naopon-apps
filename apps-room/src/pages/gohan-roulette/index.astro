@@ -63,8 +63,10 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
   <script>
     const state = {
-      foods: JSON.parse(
-        (document.querySelector("#food-list") as HTMLElement).dataset.foods!,
+      foods: Array.from<string>(
+        JSON.parse(
+          (document.querySelector("#food-list") as HTMLElement).dataset.foods!,
+        )
       ),
       previousFood: "",
     };
@@ -75,10 +77,12 @@ const foods = ["カレー", "ラーメン", "寿司"];
     const errorToast = document.querySelector("#error-toast");
     const errorText = document.querySelector("#error-text");
 
-    function validate(foods: string[]): string | null {
-      const trimmedList = Array.from(new Set(foods.map((food) => food.trim())));
-      if (trimmedList.includes("")) return "未入力の選択肢があります。";
-      if (trimmedList.length < 2) return "項目は2つ以上入力してください。";
+    function formatList(itemList: string[]): string[] {
+      return Array.from(new Set(itemList.map((item) => item.trim())));
+    }
+    function validate(itemList: string[]): string | null {
+      if (itemList.includes("")) return "未入力の選択肢があります。";
+      if (itemList.length < 2) return "項目は2つ以上入力してください。";
       return null;
     }
     function render(isFocus: boolean = false) {
@@ -128,7 +132,8 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
     rouletteBtn!.addEventListener("click", () => {
       errorToast?.setAttribute("hidden", "");
-      const error = validate(state.foods);
+      const formattedItems = formatList(state.foods);
+      const error = validate(formattedItems);
 
       if (error !== null) {
         errorText!.textContent = error;
@@ -137,7 +142,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
       }
 
       // foodsから前回選択したものを除外
-      const foodCandidates = state.foods.filter((food) => {
+      const foodCandidates = formattedItems.filter((food) => {
         return food !== state.previousFood;
       });
       const selectedFood =
