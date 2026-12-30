@@ -12,7 +12,8 @@
     "astro": "astro",
     "lint": "npx eslint .",
     "format": "npx prettier --write src",
-    "format:check": "npx prettier --check src"
+    "format:check": "npx prettier --check src",
+    "check": "astro check"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -20,12 +21,14 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "daisyui": "^5.8.3",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
   }
 }
