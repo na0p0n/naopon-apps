@@ -77,8 +77,8 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
     function validate(foods: string[]): string | null {
       const trimmedList = Array.from(new Set(foods.map((food) => food.trim())));
-      if (trimmedList.length < 2) return "項目は2つ以上入力してください。";
       if (trimmedList.includes("")) return "未入力の選択肢があります。";
+      if (trimmedList.length < 2) return "項目は2つ以上入力してください。";
       return null;
     }
     function render(isFocus: boolean = false) {
@@ -99,7 +99,7 @@ const foods = ["カレー", "ラーメン", "寿司"];
 
         const button = document.createElement("button");
         button.className = "btn btn-secondary delete-button";
-        button.dataset.index = index;
+        button.dataset.index = index.toString();
         button.textContent = "-";
         button.ariaLabel = `${index + 1} 番目の選択肢を削除`;
 
