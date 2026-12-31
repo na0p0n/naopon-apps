@@ -38,6 +38,68 @@ npm run dev
 
 ブラウザで http://localhost:4321 を開く。
 
+## ブランチ運用
+
+```mermaid
+gitGraph
+    commit id: "init"
+    branch develop
+    checkout develop
+    commit id: "開発の土台"
+
+    branch feature/XXX
+    checkout feature/XXX
+    commit id: "機能追加"
+    commit id: "レビュー対応"
+    checkout develop
+    merge feature/XXX
+
+    branch fix/XXX
+    checkout fix/XXX
+    commit id: "バグ修正"
+    checkout develop
+    merge fix/XXX
+
+    branch release/vX.Y.Z
+    checkout release/vX.Y.Z
+    commit id: "リリース準備"
+    checkout main
+    merge release/vX.Y.Z tag: "vX.Y.Z"
+
+    checkout develop
+    merge main id: "追従（リリース）"
+
+    checkout main
+    branch hotfix/XXX
+    checkout hotfix/XXX
+    commit id: "緊急修正"
+    checkout main
+    merge hotfix/XXX tag: "vX.Y.Z+1"
+
+    checkout develop
+    merge main id: "追従（hotfix）"
+```
+
+| ブランチ | 役割 | 切る元 | マージ先 |
+|---|---|---|---|
+| `main` | 公開する版 | - | - |
+| `develop` | 開発中のものをまとめる | - | - |
+| `feature/XXX` | 機能の追加・改善 | `develop` | `develop` |
+| `fix/XXX` | バグの修正 | `develop` | `develop` |
+| `release/vX.Y.Z` | リリースの準備 | `develop` | `main` |
+| `hotfix/XXX` | `main` の緊急修正 | `main` | `main` |
+
+- `XXX` は `アプリ名-内容` にする（例：`feature/gohan-roulette-edit-food`）。アプリに関係ない作業はアプリ名を省く
+- `main` と `develop` には直接 push せず、必ず PR を通す
+- `main` にマージしたら、そのコミットに `vX.Y.Z` のタグを付ける
+- `main` に何か入ったら、`main` → `develop` の PR を作って追従する（マージ後にブランチが自動で消えるので、release / hotfix から develop へ直接は入れない）
+
+  ```bash
+  gh pr create --base develop --head main --title "mainの変更をdevelopに反映" --body "back-merge"
+  ```
+
+- PR はすべて **Create a merge commit** でマージする（squash や rebase は使わない）
+
 ## 学習ログ
 
 新しい日付を上に追加していく。
