@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "cf deploy ./dist",
+    "deploy:preview": "cf previews deploy ./dist",
     "astro": "astro",
     "lint": "eslint .",
     "format": "prettier --write src",
@@ -23,6 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
+    "cf": "^1.4.0",
     "daisyui": "^5.8.3",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
