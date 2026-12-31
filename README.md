@@ -87,11 +87,13 @@ gitGraph
 | `feature/XXX` | 機能の追加・改善 | `develop` | `develop` |
 | `fix/XXX` | バグの修正 | `develop` | `develop` |
 | `release/vX.Y.Z` | リリースの準備 | `develop` | `main` |
+| `snapshot/YYYY-MM-DD` | リリースせずに `main` へ反映 | `develop` | `main` |
 | `hotfix/XXX` | `main` の緊急修正 | `main` | `main` |
 
 - `XXX` は `アプリ名-内容` にする（例：`feature/gohan-roulette-edit-food`）。アプリに関係ない作業はアプリ名を省く
 - `main` と `develop` には直接 push せず、必ず PR を通す
-- `main` にマージしたら、そのコミットに `vX.Y.Z` のタグを付ける
+- `release` を `main` にマージしたら、そのコミットに `vX.Y.Z` のタグを付ける
+- CI やドキュメントの変更など、リリースはしないが `main` に反映したいときは `snapshot/YYYY-MM-DD` を使う。タグは付けない（同じ日に2回目なら `snapshot/YYYY-MM-DD-2`）
 - `main` に何か入ったら、`main` → `develop` の PR を作って追従する（マージ後にブランチが自動で消えるので、release / hotfix から develop へ直接は入れない）
 
   ```bash
