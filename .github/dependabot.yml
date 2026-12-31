@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # apps-room の npm パッケージ
+  - package-ecosystem: npm
+    directory: /apps-room
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # マイナー・パッチ更新は 1 つの PR にまとめて、PR の数を抑える
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # ワークフローで使っている GitHub Actions（actions/checkout など）
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      github-actions:
+        patterns: ["*"]
