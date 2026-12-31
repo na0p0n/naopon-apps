@@ -1,11 +1,32 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
 version: 2
 updates:
-  - package-ecosystem: "" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # apps-room の npm パッケージ
+  - package-ecosystem: npm
+    directory: /apps-room
+    target-branch: develop
     schedule:
-      interval: "weekly"
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # マイナー・パッチ更新は 1 つの PR にまとめて、PR の数を抑える
+    # メジャー更新（例: astro 7 → 8）はグループに入らず、パッケージごとに別の PR になる。
+    # 破壊的な変更を含むことがあるので、CI が通っても自動ではマージしない。
+    # 公式の移行ガイド（Astro なら docs.astro.build の Upgrade guide）を読み、
+    # `npm run dev` で画面を確認してからマージする。
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # ワークフローで使っている GitHub Actions（actions/checkout など）
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      github-actions:
+        patterns: ["*"]
