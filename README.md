@@ -16,7 +16,7 @@ Webアプリ開発の勉強用リポジトリ。
 
 - MacBook Air (M4)
 - VS Code(AI補完オフ)
-- Node.js / Astro
+- Node.js（バージョンは `apps-room/.nvmrc`）/ Astro
 - Git
 
 ## アプリ一覧
