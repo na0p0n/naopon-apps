@@ -98,7 +98,7 @@ gitGraph
   gh pr create --base develop --head main --title "mainの変更をdevelopに反映" --body "back-merge"
   ```
 
-- `release` → `main` と、`main` → `develop` の PR は **Create a merge commit** でマージする（squash すると履歴がずれる）
+- PR はすべて **Create a merge commit** でマージする（squash や rebase は使わない）
 
 ## 学習ログ
 
